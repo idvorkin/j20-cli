@@ -1,3 +1,5 @@
+installed := "/Applications/J20.app"
+
 # J20.app is its own app so the Input Monitoring grant covers only this viewer, not the terminal.
 # A real signing identity keeps that grant across rebuilds; ad-hoc signing (-) loses it each time.
 build:
@@ -13,3 +15,8 @@ ui: build
 # Window with fake events, no ring or permission needed
 demo: build
     ./J20.app/Contents/MacOS/j20 --demo
+
+# Link /Applications to this checkout's build. Linked, not copied: the app writes logs/ beside its real location.
+install: build
+    rm -rf "{{installed}}"
+    ln -s "{{justfile_directory()}}/J20.app" "{{installed}}"
